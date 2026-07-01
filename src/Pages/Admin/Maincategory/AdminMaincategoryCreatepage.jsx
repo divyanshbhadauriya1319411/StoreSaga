@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 
 import Breadcrum from '../../../Components/Breadcrum'
 import AdminSidebar from '../../../Components/Admin/AdminSidebar'
@@ -17,25 +17,33 @@ export default function AdminMaincategoryCreatePage() {
         image: "Image is required",
     })
     let [show, setShow] = useState(false)
+    let navigate = useNavigate()
 
     function getInputData(e) {
         let name = e.target.name
-        let value = e.target.value
-        setData({...data, [name]: value})
-        setErrorMessage({...errorMessage, [name]:  TextValidators(e) })
+        let value = name === "image" ? "maincategory/" +e.target.files[0].name : e.target.value
+        // let value = name === "image" ? e.target.files[0].name : e.target.value
+
+        setData({ ...data, [name]: name === "status" ? value === "true " : value })
+        setErrorMessage({ ...errorMessage, [name]: name === "image" ? ImageValidators(e) : TextValidators(e) })
     }
 
-    function postData(e) {
+    async function postData(e) {
         e.preventDefault()
-        let error = Object.values(errorMessage).find(x=> x !== "")
+        let error = Object.values(errorMessage).find(x => x !== "")
         if (error)
             setShow(true)
-        else{
-            alert(`
-                Name: ${data.name}
-                Image: ${data.image}
-                Status: ${data.status}
-                `)
+        else {
+            let response = await fetch(`${import.meta.env.VITE_APP_BACKEND_SERVER}/maincategory`, {
+                method: "POST",
+                headers: {
+                    "content-type": "application/json"
+                },
+                body: JSON.stringify({ ...data })
+            })
+            response = await response.json()
+            navigate("/admin/maincategory")
+
         }
     }
     return (
@@ -52,13 +60,13 @@ export default function AdminMaincategoryCreatePage() {
                             <div className="row">
                                 <div className="col-12 mb-3">
                                     <label htmlFor="name" className='form-label'>Name*</label>
-                                    <input type="text" name='name' value={data.name} onChange={getInputData} className={`form-control ${show && errorMessage.name? 'border-danger' : 'border-primary' }`} placeholder='Enter Name' ></input>
-                                    {show && errorMessage.name?<p className="text-danger text-capitalize">{errorMessage.name} </p>: null}
+                                    <input type="text" name='name' value={data.name} onChange={getInputData} className={`form-control ${show && errorMessage.name ? 'border-danger' : 'border-primary'}`} placeholder='Enter Name' ></input>
+                                    {show && errorMessage.name ? <p className="text-danger text-capitalize">{errorMessage.name} </p> : null}
                                 </div>
                                 <div className="col-md-6 mb-3">
                                     <label htmlFor="image" className='form-label'>Image*</label>
-                                    <input type="file" name='image' value={data.image} onChange={getInputData} className={`form-control ${show && errorMessage.image? 'border-danger' : 'border-primary' }`} ></input>
-                                    {show && errorMessage.image?<p className="text-danger text-capitalize">{errorMessage.image} </p>: null}
+                                    <input type="file" name='image' onChange={getInputData} className={`form-control ${show && errorMessage.image ? 'border-danger' : 'border-primary'}`} ></input>
+                                    {show && errorMessage.image ? <p className="text-danger text-capitalize">{errorMessage.image} </p> : null}
                                 </div>
 
                                 <div className="col-md-6 mb-3">
