@@ -88,7 +88,7 @@ export default function Navbar() {
                     </div>
                     <div className="col-md-4 col-lg-2 text-center text-lg-end">
                         <div className="d-inline-flex align-items-center">
-                            <Link to="/profile?optiion=wishlist" className=" d-flex align-items-center justify-content-center me-3"><span
+                            <Link to="/profile?option=wishlist" className=" d-flex align-items-center justify-content-center me-3"><span
                                 className="rounded-circle "><i className="me-2 fas fa-heart"></i>Wishlist</span></Link>
                             <Link to="/cart" className=" d-flex align-items-center justify-content-center"><span
                                 className="rounded-circle "><i className="me-2 fas fa-shopping-cart"></i>Cart</span>
@@ -156,13 +156,14 @@ export default function Navbar() {
                             </button>
                             <div className="collapse navbar-collapse" id="navbarCollapse">
                                 <div className="navbar-nav ms-auto py-0">
-                                    <a href="index.html" className="nav-item nav-link text-light ">Home</a>
-                                    <a href="shop.html" className="nav-item nav-link text-light">About</a>
-                                    <a href="shop.html" className="nav-item nav-link text-light">shop</a>
-                                    <a href="shop.html" className="nav-item nav-link text-light">Feature</a>
-                                    <a href="shop.html" className="nav-item nav-link text-light">Faq</a>
-                                    <a href="shop.html" className="nav-item nav-link text-light">Testimonial</a>
-                                    <a href="single.html" className="nav-item nav-link text-light">Contact Us</a>
+                                    <Link to="/" className="nav-item nav-link text-light ">Home</Link>
+                                    <Link to="/about" className="nav-item nav-link text-light">About</Link>
+                                    <Link to="/shop" className="nav-item nav-link text-light">shop</Link>
+                                    <Link to="/feature" className="nav-item nav-link text-light">Feature</Link>
+                                    <Link to="/faq" className="nav-item nav-link text-light">Faq</Link>
+                                    <Link to="/testimonial" className="nav-item nav-link text-light">Testimonial</Link>
+                                    <Link to="/contact" className="nav-item nav-link text-light">Contact Us</Link>
+                                    <Link to="/admin" className="nav-item nav-link text-light">Admin</Link>
                                     {/* <div className="nav-item dropdown">
                                         <a href="#" className="nav-link text-light dropdown-toggle" data-bs-toggle="dropdown">Pages</a>
                                         <div className="dropdown-menu m-0">
